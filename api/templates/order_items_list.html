@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Order Items - My E-Commerce{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Order Items</h1>
+
+{% if orderitems %}
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in orderitems %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.order }}</td>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.price }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No order items found.</div>
+{% endif %}
+{% endblock %}

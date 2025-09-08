@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - My E-Commerce{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Orders</h1>
+
+{% if orders %}
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Address</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Items</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td><a href="/orders/{{ order.id }}/">{{ order.id }}</a></td>
+            <td>{{ order.user.username }}</td>
+            <td>
+                {% if order.address %}
+                {{ order.address.street }}, {{ order.address.city }}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>{{ order.total_amount }}</td>
+            <td>
+                <span class="badge bg-{{ order.status }}">
+                    {{ order.status }}
+                </span>
+            </td>
+            <td>
+                {% if order.items %}
+                <ul class="mb-0">
+                    {% for item in order.items %}
+                    <li>{{ item.product.name }} (x{{ item.quantity }}) - {{ item.price }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                No items
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No orders found.</div>
+{% endif %}
+{% endblock %}

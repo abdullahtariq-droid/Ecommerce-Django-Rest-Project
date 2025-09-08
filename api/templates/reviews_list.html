@@ -1,0 +1,36 @@
+<h1>Reviews</h1>
+
+<ul>
+    {% for review in reviews %}
+    <li>
+        <strong>{{ review.user.name }}</strong> rated
+        <strong>{{ review.rating }}★</strong> for
+        <em>{{ review.product.name }}</em><br>
+        {{ review.comment }}
+    </li>
+    {% empty %}
+    <li>No reviews yet.</li>
+    {% endfor %}
+</ul>
+
+<h2>Add Review</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="product">Product:</label>
+    <select name="product_id" id="product">
+        {% for product in products %}
+        <option value="{{ product.id }}">{{ product.name }}</option>
+        {% endfor %}
+    </select>
+    <br>
+
+    <label for="rating">Rating:</label>
+    <input type="number" name="rating" id="rating" min="1" max="5">
+    <br>
+
+    <label for="comment">Comment:</label>
+    <textarea name="comment" id="comment"></textarea>
+    <br>
+
+    <button type="submit">Submit</button>
+</form>

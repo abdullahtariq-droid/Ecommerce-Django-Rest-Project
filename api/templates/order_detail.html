@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }} - My E-Commerce{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Order #{{ order.id }}</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p><strong>User:</strong> {{ order.user.username }}</p>
+        <p><strong>Address:</strong>
+            {% if order.address %}
+            {{ order.address.street }}, {{ order.address.city }}
+            {% else %}
+            No address
+            {% endif %}
+        </p>
+        <p><strong>Total Amount:</strong> {{ order.total_amount }}</p>
+        <p><strong>Status:</strong>
+            <span class="badge bg-{{ order.status }}">{{ order.status }}</span>
+        </p>
+    </div>
+</div>
+
+<h3>Items</h3>
+{% if order.items %}
+<ul class="list-group mb-4">
+    {% for item in order.items %}
+    <li class="list-group-item">
+        {{ item.product.name }} — {{ item.quantity }} × {{ item.price }}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="alert alert-warning">No items in this order.</div>
+{% endif %}
+
+<a href="/orders/" class="btn btn-secondary">← Back to Orders</a>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Carts - My E-Commerce{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Shopping Carts</h1>
+
+{% if carts %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Items</th>
+            <th>Created</th>
+            <th>Updated</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cart in carts %}
+        <tr>
+            <td>{{ cart.id }}</td>
+            <td>
+                {% if cart.user %}
+                {{ cart.user.name }} ({{ cart.user.email }})
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>
+                {% if cart.items %}
+                <ul class="mb-0">
+                    {% for item in cart.items %}
+                    <li>
+                        {{ item.product.name }} —
+                        {{ item.quantity }} × {{ item.product.price }}
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <span class="text-muted">No items</span>
+                {% endif %}
+            </td>
+            <td>{{ cart.created_at }}</td>
+            <td>{{ cart.updated_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No carts found.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load math_extras %}
+{% block title %}Cart Items - My E-Commerce{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Cart Items</h1>
+
+{% if cart_items %}
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Cart</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>
+                {% if item.cart %}
+                Cart #{{ item.cart.id }}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>
+                {% if item.product %}
+                {{ item.product.name }}
+                <br>
+                <small class="text-muted">Price: {{ item.product.price }}</small>
+                {% else %}
+                -
+                {% endif %}
+            </td>
+            <td>{{ item.quantity }}</td>
+            <td>
+                {% if item.product %}
+                {{ item.quantity|floatformat:0 }} × {{ item.product.price }} =
+                {{ item.quantity|floatformat:0|add:"0"|floatformat:0 }}
+                <!-- subtotal calculation better in view -->
+                {{ item.quantity|mul:item.product.price }}
+                {% else %}
+                -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No cart items found.</div>
+{% endif %}
+{% endblock %}

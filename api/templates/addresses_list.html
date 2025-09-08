@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Addresses List{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Addresses List</h1>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Address Line</th>
+            <th>City</th>
+            <th>State</th>
+            <th>Postal Code</th>
+            <th>Country</th>
+            <th>Default</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for address in addresses %}
+        <tr>
+            <td>{{ address.id }}</td>
+            <td>{{ address.user.name }}</td>
+            <td>{{ address.address_line }}</td>
+            <td>{{ address.city }}</td>
+            <td>{{ address.state }}</td>
+            <td>{{ address.postal_code }}</td>
+            <td>{{ address.country }}</td>
+            <td>{{ address.is_default|yesno:"Yes,No" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="mt-5">Add New Address</h2>
+<form method="post" action="{% url 'address-list' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="address_line" class="form-label">Address Line</label>
+        <textarea class="form-control" id="address_line" name="address_line" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <input type="text" class="form-control" id="city" name="city" required>
+    </div>
+    <div class="mb-3">
+        <label for="state" class="form-label">State</label>
+        <input type="text" class="form-control" id="state" name="state" required>
+    </div>
+    <div class="mb-3">
+        <label for="postal_code" class="form-label">Postal Code</label>
+        <input type="text" class="form-control" id="postal_code" name="postal_code" required>
+    </div>
+    <div class="mb-3">
+        <label for="country" class="form-label">Country</label>
+        <input type="text" class="form-control" id="country" name="country" required>
+    </div>
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="is_default" name="is_default">
+        <label class="form-check-label" for="is_default">Default Address</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Address</button>
+</form>
+{% endblock %}
